@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حرك السيارة على الطاولة</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background: #eef6ff;
+  min-height: 100vh;
+}
+
+/* ===== TABS ===== */
+.tabs-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 16px 0;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 18px 12px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+.tab-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: bold;
+  background: #dce8f5;
+  color: #888;
+  transition: all 0.2s;
+}
+
+.tab-btn.active .tab-circle {
+  background: #1e6091;
+  color: white;
+}
+
+.tab-btn.done .tab-circle {
+  background: #27ae60;
+  color: white;
+}
+
+.tab-label {
+  font-size: 13px;
+  color: #555;
+  font-weight: bold;
+}
+
+.tab-btn.active .tab-label { color: #1e6091; }
+.tab-btn.done .tab-label { color: #27ae60; }
+
+/* ===== PAGES ===== */
+.page { display: none; padding: 20px 16px 30px; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== CARD (page 1) ===== */
+.card {
+  background: white;
+  max-width: 650px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h1 { color: #1e6091; text-align: center; margin-bottom: 10px; }
+.card .icon { font-size: 60px; text-align: center; margin: 10px 0; }
+.card .title { font-size: 22px; font-weight: bold; text-align: center; margin: 10px 0; color: #333; }
+.card .section { text-align: right; margin-top: 20px; line-height: 1.8; font-size: 16px; }
+
+/* ===== VIDEO (page 2) ===== */
+.video-wrap {
+  max-width: 650px;
+  margin: auto;
+}
+
+.video-box {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.video-box h2 {
+  padding: 16px 20px 8px;
+  color: #1e6091;
+  font-size: 18px;
+  text-align: center;
+}
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: none;
+}
+
+.video-link-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #f0f7ff;
+  border-top: 1px solid #d8ecff;
+  font-size: 13px;
+  color: #555;
+  flex-wrap: wrap;
+}
+
+.video-link-bar a {
+  color: #1e6091;
+  text-decoration: none;
+  font-weight: bold;
+  word-break: break-all;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.video-link-bar a:hover { text-decoration: underline; }
+
+/* Instructions */
+.instructions-box {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+
+.instructions-box h3 {
+  color: #1e6091;
+  margin-bottom: 14px;
+  font-size: 17px;
+  text-align: center;
+  border-bottom: 2px solid #eef6ff;
+  padding-bottom: 10px;
+}
+
+.inst-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: #f0f7ff;
+  margin-bottom: 10px;
+  border: 1.5px solid #d8ecff;
+}
+
+.inst-icon { font-size: 34px; flex-shrink: 0; }
+.inst-text { font-size: 15px; color: #333; line-height: 1.5; font-weight: bold; }
+
+/* ===== ACTIVITY (page 3) ===== */
+#activity-page {
+  padding: 0;
+  position: relative;
+  height: calc(100vh - 90px);
+  overflow: hidden;
+  touch-action: none;
+  background: #dff4ff;
+}
+
+#act-text {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 30px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 2px 2px 5px black;
+  z-index: 20;
+  padding: 0 10px;
+}
+
+#act-table {
+  position: absolute;
+  width: 85%;
+  height: 200px;
+  left: 7.5%;
+  top: 48%;
+  transform: translateY(-50%);
+  background: linear-gradient(to bottom, #d9a066, #a86a38);
+  border-radius: 25px;
+  box-shadow: inset 0 5px 10px rgba(255,255,255,0.4), 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.act-leg {
+  position: absolute;
+  width: 30px;
+  height: 120px;
+  background: #70411d;
+  bottom: -110px;
+  border-radius: 10px;
+}
+
+.act-leg1 { left: 50px; }
+.act-leg2 { right: 50px; }
+
+#act-car {
+  position: absolute;
+  font-size: 90px;
+  left: 35%;
+  top: 38%;
+  z-index: 5;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+#act-star {
+  position: absolute;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  font-size: 80px;
+  display: none;
+}
+
+#act-restart {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 28px;
+  font-size: 22px;
+  border: none;
+  border-radius: 15px;
+  background: #ffd93d;
+  display: none;
+  cursor: pointer;
+  font-family: Tahoma;
+}
+
+/* ===== EVALUATION (page 4) ===== */
+.eval-wrap {
+  max-width: 500px;
+  margin: auto;
+}
+
+.eval-card {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-bottom: 14px;
+}
+
+.eval-card h2 { text-align: center; color: #1e6091; margin-bottom: 16px; }
+
+.eval-card label { display: block; margin-top: 12px; font-weight: bold; font-size: 15px; }
+.eval-card input[type=text] {
+  width: 100%; padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px; margin-top: 5px;
+  font-family: Tahoma; font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* Attempt counter */
+.attempt-box {
+  background: #fff8e1;
+  border: 2px solid #ffd54f;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.attempt-box h3 { color: #e65100; margin-bottom: 10px; font-size: 15px; }
+
+.attempt-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dot {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  border: 3px solid #bbb;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  transition: all 0.3s;
+}
+
+.dot.success { background: #27ae60; border-color: #1e8449; }
+.dot.fail    { background: #e74c3c; border-color: #c0392b; }
+
+.attempt-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-correct {
+  background: #27ae60; color: white;
+  border: none; border-radius: 10px;
+  padding: 12px 24px; font-size: 16px;
+  font-family: Tahoma; cursor: pointer;
+}
+
+.btn-wrong {
+  background: #e74c3c; color: white;
+  border: none; border-radius: 10px;
+  padding: 12px 24px; font-size: 16px;
+  font-family: Tahoma; cursor: pointer;
+}
+
+.result-msg {
+  display: none;
+  text-align: center;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+.result-msg.pass { background: #eafaf1; color: #1e8449; border: 2px solid #a9dfbf; }
+.result-msg.fail { background: #fdedec; color: #c0392b; border: 2px solid #f5b7b1; }
+
+.radio-group { margin-top: 14px; }
+.radio-group label { display: inline; margin-left: 12px; font-weight: normal; }
+
+.info-box {
+  background: #f8f8f8;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 14px;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.eval-btns {
+  display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+}
+
+.eval-btns button {
+  flex: 1; padding: 12px;
+  border: none; border-radius: 8px;
+  color: white; cursor: pointer;
+  font-size: 14px; font-family: Tahoma;
+  min-width: 90px;
+}
+
+.btn-save     { background: #28a745; }
+.btn-download { background: #007bff; }
+.btn-delete   { background: #dc3545; }
+
+/* ===== NAV BUTTON ===== */
+.nav-btn {
+  display: block;
+  margin: 22px auto 0;
+  padding: 14px 38px;
+  font-size: 17px;
+  font-family: Tahoma;
+  background: #1e6091;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nav-btn:hover { background: #154f77; }
+</style>
+</head>
+<body>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="goTo(1)" id="tab1">
+    <div class="tab-circle">1</div>
+    <span class="tab-label">البطاقة</span>
+  </button>
+  <button class="tab-btn" onclick="goTo(2)" id="tab2">
+    <div class="tab-circle">2</div>
+    <span class="tab-label">الفيديو</span>
+  </button>
+  <button class="tab-btn" onclick="goTo(3)" id="tab3">
+    <div class="tab-circle">3</div>
+    <span class="tab-label">النشاط</span>
+  </button>
+  <button class="tab-btn" onclick="goTo(4)" id="tab4">
+    <div class="tab-circle">4</div>
+    <span class="tab-label">التقييم</span>
+  </button>
+</div>
+
+<!-- ===== PAGE 1: CARD ===== -->
+<div class="page active" id="page1">
+  <div class="card">
+    <h1>🎯 بطاقة هدف تدريبي</h1>
+    <div class="icon">🚗➡️🟫</div>
+    <div class="title">حرك السيارة على الطاولة</div>
+
+    <div class="section">
+      <b>🧠 الهدف:</b><br>
+      تنمية المهارات الحركية الدقيقة والتناسق بين اليد والعين، وفهم الاتجاه والحركة.
+    </div>
+
+    <div class="section">
+      <b>📌 الأدوات:</b><br>
+      - سيارة لعبة صغيرة<br>
+      - طاولة أو سطح مستوٍ وآمن
+    </div>
+
+    <div class="section">
+      <b>👣 طريقة التطبيق:</b><br>
+      1- ضع السيارة أمام الطفل على الطاولة.<br>
+      2- قل: "حرك السيارة".<br>
+      3- ساعد الطفل إذا احتاج (توجيه يدوي خفيف).<br>
+      4- دع الطفل يدفع السيارة للأمام أو الجوانب.<br>
+      5- عزّز فورًا عند النجاح (ممتاز 👏).
+    </div>
+
+    <div class="section">
+      <b>📈 التدرج:</b><br>
+      - البداية: حركة بسيطة للأمام فقط<br>
+      - ثم: يمين ويسار<br>
+      - ثم: الوصول لهدف محدد على الطاولة
+    </div>
+
+    <div class="section">
+      <b>⭐ التعزيز:</b><br>
+      تصفيق / نجمة / كلمة "رائع 🚗"
+    </div>
+
+    <button class="nav-btn" onclick="goTo(2)">التالي ← الفيديو</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: VIDEO ===== -->
+<div class="page" id="page2">
+  <div class="video-wrap">
+    <div class="video-box">
+      <h2>🎬 فيديو النشاط</h2>
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube.com/embed/Cc8EZo5HrZ4"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-link-bar">
+        🔗 رابط الفيديو:
+        <a href="https://youtu.be/Cc8EZo5HrZ4?feature=shared" target="_blank">
+          https://youtu.be/Cc8EZo5HrZ4
+        </a>
+      </div>
+    </div>
+
+    <!-- Instructions from image -->
+    <div class="instructions-box">
+      <h3>📋 تعليمات المشاهدة</h3>
+
+      <div class="inst-item">
+        <div class="inst-icon">👁️</div>
+        <div class="inst-text">شاهد الفيديو مع الطفل معاً لتحفيز التقليد</div>
+      </div>
+
+      <div class="inst-item">
+        <div class="inst-icon">🔄</div>
+        <div class="inst-text">يمكن إعادة تشغيل الفيديو أكثر من مرة</div>
+      </div>
+
+      <div class="inst-item">
+        <div class="inst-icon">🔊</div>
+        <div class="inst-text">تأكد من ضبط الصوت بشكل مناسب قبل البدء</div>
+      </div>
+
+      <div class="inst-item">
+        <div class="inst-icon">⏸️</div>
+        <div class="inst-text">أوقف الفيديو وطبّق الخطوة مع الطفل مباشرةً</div>
+      </div>
+    </div>
+
+    <button class="nav-btn" onclick="goTo(3)">التالي ← النشاط</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: ACTIVITY ===== -->
+<div class="page" id="page3" style="padding:0;">
+  <div id="activity-page" style="position:relative; height:calc(100vh - 90px); overflow:hidden; touch-action:none; background:#dff4ff;">
+
+    <div id="act-text">حرك السيارة ذهاب وإياب</div>
+
+    <div id="act-table">
+      <div class="act-leg act-leg1"></div>
+      <div class="act-leg act-leg2"></div>
+    </div>
+
+    <div id="act-car">🚗</div>
+    <div id="act-star">⭐</div>
+    <button id="act-restart">إعادة 🔄</button>
+
+    <!-- Next btn always visible -->
+    <button onclick="goTo(4)" style="position:absolute;bottom:20px;right:16px;padding:12px 22px;font-size:16px;border:none;border-radius:12px;background:#1e6091;color:white;cursor:pointer;font-family:Tahoma;">
+      التالي ← التقييم
+    </button>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: EVALUATION ===== -->
+<div class="page" id="page4">
+  <div class="eval-wrap">
+    <div class="eval-card">
+      <h2>📊 تقييم الطفل</h2>
+
+      <label>اسم الطفل</label>
+      <input type="text" id="childName">
+
+      <label>العمر الزمني</label>
+      <input type="text" id="childAge">
+
+      <label>المهارة</label>
+      <input type="text" id="skill" value="حرك السيارة على الطاولة">
+
+      <!-- Attempt counter: 4 consecutive correct = pass -->
+      <div class="attempt-box">
+        <h3>🎯 سجّل المحاولات – 4 محاولات متتالية صحيحة = ناجح</h3>
+        <div class="attempt-dots" id="dots">
+          <div class="dot" id="d1"></div>
+          <div class="dot" id="d2"></div>
+          <div class="dot" id="d3"></div>
+          <div class="dot" id="d4"></div>
+        </div>
+        <div class="attempt-btns">
+          <button class="btn-correct" onclick="recordAttempt(true)">✅ صحيحة</button>
+          <button class="btn-wrong"   onclick="recordAttempt(false)">❌ خاطئة</button>
+        </div>
+        <div class="result-msg" id="result-msg"></div>
+        <div style="text-align:center;margin-top:10px;">
+          <button onclick="resetAttempts()" style="background:#888;color:white;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-family:Tahoma;cursor:pointer;">إعادة العداد</button>
+        </div>
+      </div>
+
+      <!-- Result radio -->
+      <div class="radio-group">
+        <label style="display:block;font-weight:bold;margin-top:14px;">النتيجة النهائية:</label><br>
+        <input type="radio" name="result" value="نجح" id="pass">
+        <label for="pass">نجح ✅</label>
+        <input type="radio" name="result" value="لم ينجح" id="fail" style="margin-right:20px;">
+        <label for="fail">لم ينجح ❌</label>
+      </div>
+
+      <div class="info-box">
+        <div>اليوم: <span id="day">-</span></div>
+        <div>التاريخ الهجري: <span id="hijriDate">-</span></div>
+        <div>التاريخ الميلادي: <span id="gregorianDate">-</span></div>
+        <div>الوقت: <span id="time">-</span></div>
+      </div>
+
+      <div class="eval-btns">
+        <button class="btn-save"     onclick="saveData()">💾 حفظ</button>
+        <button class="btn-download" onclick="downloadReport()">⬇️ تحميل</button>
+        <button class="btn-delete"   onclick="deleteData()">🗑️ حذف</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== TABS ===== */
+let currentPage = 1;
+const tabDone = [false,false,false,false];
+
+function goTo(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+
+  document.querySelectorAll('.tab-btn').forEach((t,i) => {
+    t.classList.remove('active','done');
+    if (i+1 === n) t.classList.add('active');
+    else if (tabDone[i]) t.classList.add('done');
+  });
+
+  tabDone[n-1] = true;
+  currentPage = n;
+
+  if (n === 3) initActivity();
+}
+
+/* ===== ACTIVITY ===== */
+let actInited = false;
+
+function initActivity() {
+  if (actInited) return;
+  actInited = true;
+
+  const car = document.getElementById('act-car');
+  const text = document.getElementById('act-text');
+  const star = document.getElementById('act-star');
+  const restart = document.getElementById('act-restart');
+
+  let dragging = false;
+  let movedRight = false;
+  let movedLeft  = false;
+  let completed  = false;
+
+  function speak(t) {
+    if (!window.speechSynthesis) return;
+    let u = new SpeechSynthesisUtterance();
+    u.lang = 'ar-SA'; u.text = t; u.rate = 0.9;
+    speechSynthesis.speak(u);
+  }
+
+  speak('حرك السيارة');
+
+  car.addEventListener('touchstart', e => { dragging = true; e.preventDefault(); }, {passive:false});
+  car.addEventListener('mousedown',  () => { dragging = true; });
+
+  document.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    let x = e.touches[0].clientX - 45;
+    clamp(x);
+  }, {passive:true});
+
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    clamp(e.clientX - 45);
+  });
+
+  document.addEventListener('touchend', () => dragging = false);
+  document.addEventListener('mouseup',  () => dragging = false);
+
+  function clamp(x) {
+    let minX = window.innerWidth * 0.10;
+    let maxX = window.innerWidth * 0.72;
+    if (x < minX) x = minX;
+    if (x > maxX) x = maxX;
+    car.style.left = x + 'px';
+    if (x > window.innerWidth * 0.55) movedRight = true;
+    if (x < window.innerWidth * 0.18) movedLeft  = true;
+    if (movedRight && movedLeft && !completed) { completed = true; success(); }
+  }
+
+  function success() {
+    speak('ممتاز');
+    text.innerHTML = 'ممتاز 🎉';
+    star.style.display = 'block';
+    restart.style.display = 'block';
+  }
+
+  restart.addEventListener('click', () => {
+    movedRight = movedLeft = completed = false;
+    star.style.display = 'none';
+    restart.style.display = 'none';
+    text.innerHTML = 'حرك السيارة ذهاب وإياب';
+    car.style.left = '35%';
+    speak('حرك السيارة');
+  });
+}
+
+/* ===== ATTEMPT COUNTER ===== */
+let attempts = [];   // true/false array
+let streak   = 0;
+let finalResult = null;
+
+function recordAttempt(correct) {
+  if (finalResult !== null) return;
+
+  attempts.push(correct);
+
+  if (correct) {
+    streak++;
+  } else {
+    streak = 0;
+  }
+
+  renderDots();
+
+  if (streak >= 4) {
+    finalResult = 'pass';
+    showResult();
+  } else if (attempts.length >= 4 && streak < 4) {
+    // Check if impossible to get 4 consecutive from here
+    // Always allow more tries until explicitly reset
+  }
+}
+
+function renderDots() {
+  // Show last 4 attempts in dots
+  const last4 = attempts.slice(-4);
+  for (let i = 0; i < 4; i++) {
+    const d = document.getElementById('d' + (i+1));
+    d.className = 'dot';
+    d.textContent = '';
+    if (i < last4.length) {
+      if (last4[i]) { d.classList.add('success'); d.textContent = '✓'; }
+      else           { d.classList.add('fail');    d.textContent = '✗'; }
+    }
+  }
+}
+
+function showResult() {
+  const msg = document.getElementById('result-msg');
+  if (finalResult === 'pass') {
+    msg.className = 'result-msg pass';
+    msg.textContent = '🎉 ناجح! حقق الطفل 4 محاولات متتالية صحيحة';
+    document.getElementById('pass').checked = true;
+  } else {
+    msg.className = 'result-msg fail';
+    msg.textContent = '❌ لم ينجح بعد – حاول مرة أخرى';
+    document.getElementById('fail').checked = true;
+  }
+  msg.style.display = 'block';
+}
+
+function resetAttempts() {
+  attempts = [];
+  streak = 0;
+  finalResult = null;
+  for (let i = 1; i <= 4; i++) {
+    const d = document.getElementById('d' + i);
+    d.className = 'dot';
+    d.textContent = '';
+  }
+  const msg = document.getElementById('result-msg');
+  msg.style.display = 'none';
+  document.querySelectorAll('input[name="result"]').forEach(r => r.checked = false);
+}
+
+/* ===== EVALUATION ===== */
+function saveData() {
+  const now = new Date();
+  const day           = now.toLocaleDateString('ar-SA', { weekday:'long' });
+  const hijriDate     = now.toLocaleDateString('ar-SA-u-ca-islamic');
+  const gregorianDate = now.toLocaleDateString('en-GB');
+  const time          = now.toLocaleTimeString('ar-SA');
+
+  document.getElementById('day').textContent           = day;
+  document.getElementById('hijriDate').textContent     = hijriDate;
+  document.getElementById('gregorianDate').textContent = gregorianDate;
+  document.getElementById('time').textContent          = time;
+
+  const data = {
+    name:           document.getElementById('childName').value,
+    age:            document.getElementById('childAge').value,
+    skill:          document.getElementById('skill').value,
+    result:         document.querySelector('input[name="result"]:checked')?.value || '',
+    attempts:       attempts.length,
+    consecutiveOk:  streak,
+    passed:         finalResult === 'pass',
+    day, hijriDate, gregorianDate, time
+  };
+
+  localStorage.setItem('evalData', JSON.stringify(data));
+  alert('تم حفظ التقييم بنجاح ✅');
+}
+
+window.onload = function() {
+  const saved = localStorage.getItem('evalData');
+  if (!saved) return;
+  const data = JSON.parse(saved);
+  document.getElementById('childName').value = data.name || '';
+  document.getElementById('childAge').value  = data.age  || '';
+  document.getElementById('skill').value     = data.skill || 'حرك السيارة على الطاولة';
+  if (data.result === 'نجح')      document.getElementById('pass').checked = true;
+  if (data.result === 'لم ينجح') document.getElementById('fail').checked = true;
+  document.getElementById('day').textContent           = data.day           || '-';
+  document.getElementById('hijriDate').textContent     = data.hijriDate     || '-';
+  document.getElementById('gregorianDate').textContent = data.gregorianDate || '-';
+  document.getElementById('time').textContent          = data.time          || '-';
+};
+
+function downloadReport() {
+  const saved = localStorage.getItem('evalData');
+  if (!saved) { alert('احفظ التقييم أولاً'); return; }
+  const d = JSON.parse(saved);
+  const report =
+`تقرير تقييم الطفل
+==================
+اسم الطفل: ${d.name}
+العمر الزمني: ${d.age}
+المهارة: ${d.skill}
+النتيجة: ${d.result}
+عدد المحاولات: ${d.attempts}
+أعلى تسلسل صحيح: ${d.consecutiveOk}
+اجتاز المعيار (4 متتالية): ${d.passed ? 'نعم ✅' : 'لا ❌'}
+اليوم: ${d.day}
+التاريخ الهجري: ${d.hijriDate}
+التاريخ الميلادي: ${d.gregorianDate}
+الوقت: ${d.time}
+`;
+  const blob = new Blob([report], { type:'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'تقرير_التقييم.txt';
+  a.click();
+}
+
+function deleteData() {
+  localStorage.removeItem('evalData');
+  document.getElementById('childName').value = '';
+  document.getElementById('childAge').value  = '';
+  document.getElementById('skill').value     = 'حرك السيارة على الطاولة';
+  document.querySelectorAll('input[name="result"]').forEach(r => r.checked = false);
+  ['day','hijriDate','gregorianDate','time'].forEach(id => document.getElementById(id).textContent = '-');
+  resetAttempts();
+  alert('تم حذف البيانات 🗑️');
+}
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
